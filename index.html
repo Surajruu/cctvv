@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My CCTV Camera</title>
+  <style>
+    body {
+      text-align: center;
+      background: #000;
+      color: white;
+      font-family: Arial;
+    }
+    img {
+      width: 80%;
+      max-width: 600px;
+      border: 3px solid #444;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+    button, input[type=range] {
+      background-color: #00b894;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 10px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #019170;
+    }
+    .controls {
+      margin-top: 20px;
+    }
+    input[type=range] {
+      width: 60%;
+    }
+  </style>
+</head>
+<body>
+  <h1>📹 Live CCTV Camera</h1>
+
+  <!-- Camera Stream -->
+  <img id="stream" src="http://100.88.76.104:8080/video" alt="Camera Stream" />
+
+  <!-- Control Buttons -->
+  <div class="controls">
+    <button onclick="turnOnFlash()">💡 Turn ON Flash</button>
+    <button onclick="turnOffFlash()">💤 Turn OFF Flash</button>
+    <button onclick="focusCamera()">🎯 Focus Camera</button>
+  </div>
+
+  <!-- Zoom Control -->
+  <div>
+    <label for="zoomRange">🔍 Zoom:</label>
+    <input type="range" id="zoomRange" min="0" max="100" value="0" oninput="setZoom(this.value)">
+  </div>
+
+  <script>
+    const baseURL = "http://100.88.76.104:8080"; // change this to your phone IP
+
+    function turnOnFlash() {
+      fetch(`${baseURL}/enabletorch`).then(() => console.log("Flashlight ON"));
+    }
+
+    function turnOffFlash() {
+      fetch(`${baseURL}/disabletorch`).then(() => console.log("Flashlight OFF"));
+    }
+
+    function focusCamera() {
+      fetch(`${baseURL}/focus`).then(() => console.log("Focus triggered"));
+    }
+
+    function setZoom(level) {
+      fetch(`${baseURL}/ptz?zoom=${level}`)
+        .then(() => console.log("Zoom set to", level))
+        .catch(err => console.error("Zoom error:", err));
+    }
+  </script>
+</body>
+</html>
